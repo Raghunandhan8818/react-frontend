@@ -16,7 +16,7 @@ const SignUp = () => {
   const [info, setInfo] = useState({
     username: "",
     fullName: "",
-    gender: "OTHER",
+    gender: "other",
     email: "",
     password: "",
     repeatpassword: "",
@@ -129,7 +129,7 @@ const SignUp = () => {
           <section className={styles.checkbox_choice_section}>
             <input
               onClick={() => setCheckBoxChecked("male")}
-              onChange={(e) => setInfo({ ...info, gender: "MALE" })}
+              onChange={(e) => setInfo({ ...info, gender: "male" })}
               checked={checked === "male"}
               type="checkbox"
               id="checkbox1"
@@ -139,7 +139,7 @@ const SignUp = () => {
             </label>
             <input
               onClick={() => setCheckBoxChecked("female")}
-              onChange={(e) => setInfo({ ...info, gender: "FEMALE" })}
+              onChange={(e) => setInfo({ ...info, gender: "female" })}
               checked={checked === "female"}
               type="checkbox"
               id="checkbox2"

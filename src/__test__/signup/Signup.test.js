@@ -110,7 +110,7 @@ it("should sign up user successfully", async () => {
   const info = {
     username: "user",
     fullName: "Chris Brown",
-    gender: "MALE",
+    gender: "male",
     email: "chris@gmail.com",
     password: "123",
     repeatpassword: "123",
@@ -124,7 +124,7 @@ it("should sign up user successfully", async () => {
   expect(result).toEqual({
     username: "user",
     fullName: "Chris Brown",
-    gender: "MALE",
+    gender: "male",
     email: "chris@gmail.com",
     password: "123",
     repeatpassword: "123",
