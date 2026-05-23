@@ -109,7 +109,7 @@ it("should show error message on invalid input", () => {
 it("should sign up user successfully", async () => {
   const info = {
     username: "user",
-    fullName: "Chris Brown",
+    displayName: "Chris Brown",
     gender: "MALE",
     email: "chris@gmail.com",
     password: "123",
@@ -123,7 +123,7 @@ it("should sign up user successfully", async () => {
   expect(mockAxios.post).toHaveBeenCalledWith(`/signup`, info);
   expect(result).toEqual({
     username: "user",
-    fullName: "Chris Brown",
+    displayName: "Chris Brown",
     gender: "MALE",
     email: "chris@gmail.com",
     password: "123",
