@@ -63,7 +63,7 @@ const Login = () => {
           showSuccessMessage: false,
         }));
       } else {
-        let jwtToken = res.data.jwtToken;
+        let jwtToken = res.data.accessToken;
         const token = `Bearer ${jwtToken}`;
         AuthenticationService.setUpToken(token);
         const response = await LoginService(credentials.username, jwtToken);

@@ -15,7 +15,7 @@ const SignUp = () => {
   const [error, setError] = useState(false);
   const [info, setInfo] = useState({
     username: "",
-    fullName: "",
+    displayName: "",
     gender: "OTHER",
     email: "",
     password: "",
@@ -33,10 +33,10 @@ const SignUp = () => {
       errors.username = "Minimum 5 char";
     }
 
-    if (!info.fullName) {
-      errors.fullName = "Required";
-    } else if (info.fullName.length < 2 || info.fullName.length > 20) {
-      errors.fullName = "2 to 20 char";
+    if (!info.displayName) {
+      errors.displayName = "Required";
+    } else if (info.displayName.length < 2 || info.displayName.length > 20) {
+      errors.displayName = "2 to 20 char";
     }
 
     if (!/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(info.email)) {
@@ -107,15 +107,15 @@ const SignUp = () => {
 
           <section className={styles.form_field}>
             <input
-              id="fullName"
+              id="displayName"
               type="text"
-              name="fullName"
-              onChange={(e) => setInfo({ ...info, fullName: e.target.value })}
+              name="displayName"
+              onChange={(e) => setInfo({ ...info, displayName: e.target.value })}
             />
-            <label htmlFor="fullName" className={styles.label_name}>
+            <label htmlFor="displayName" className={styles.label_name}>
               <span className={styles.content_name}>Full Name</span>
-              {errors.fullName && (
-                <small className={styles.errors}>{errors.fullName}</small>
+              {errors.displayName && (
+                <small className={styles.errors}>{errors.displayName}</small>
               )}
             </label>
           </section>
