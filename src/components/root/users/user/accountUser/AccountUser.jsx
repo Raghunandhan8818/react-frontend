@@ -44,7 +44,7 @@ const AccountUser = () => {
     event.preventDefault();
     let path = "/edit-profile";
     navigate(path, {
-      state: { id: user.id, gender: user.gender, fullName: user.fullName },
+      state: { id: user.id, gender: user.gender, displayName: user.displayName },
     });
   };
 

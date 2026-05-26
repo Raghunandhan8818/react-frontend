@@ -17,7 +17,7 @@ const EditUserProfile = () => {
   const [checked, setCheckBoxChecked] = useState("other");
   const [info, setInfo] = useState({
     id: location.state.id,
-    fullName: location.state.fullName,
+    displayName: location.state.displayName,
     gender: "OTHER",
     password: "",
     repeatpassword: "",
@@ -76,7 +76,7 @@ const EditUserProfile = () => {
               defaultValue={location.state.fullName}
               type="text"
               name="name"
-              onChange={(e) => setInfo({ ...info, fullName: e.target.value })}
+              onChange={(e) => setInfo({ ...info, displayName: e.target.value })}
             />
             <label htmlFor="name" className={styles.label_name}>
               <span className={styles.content_name}>Full Name</span>
