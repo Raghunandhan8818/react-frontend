@@ -76,7 +76,7 @@ const UserHome = () => {
                       <p className={styles.card_title}>{hobby.name}</p>
                       <div className={styles.card_info}>
                         <p className={styles.text_medium}> Find out more...</p>
-                        <p className={styles.card_price}>{hobby.price} CHF</p>
+                        <p className={styles.card_price}>{hobby.price / 100} CHF</p>
                       </div>
                     </section>
                   </Link>
@@ -91,13 +91,11 @@ const UserHome = () => {
                 <div className={styles.intro_text}>
                   {isUserLoggedIn && (
                     <div>
-                      <p className={styles.intro}>
-                        You have no hobbie matches.
-                      </p>
+                      <p className={styles.intro}>You have no hobbie offers.</p>
                       <div className={styles.buttuns}>
                         <button className={styles.link}>
-                          <Link to="/test" className={styles.btn}>
-                            Discover
+                          <Link to="/create-offer" className={styles.btn}>
+                            Create Offer
                           </Link>
                         </button>
                       </div>
@@ -105,11 +103,13 @@ const UserHome = () => {
                   )}
                   {isBusinessLoggedIn && (
                     <div>
-                      <p className={styles.intro}>You have no hobbie offers.</p>
+                      <p className={styles.intro}>
+                        You have no hobbie matches.
+                      </p>
                       <div className={styles.buttuns}>
                         <button className={styles.link}>
-                          <Link to="/create-offer" className={styles.btn}>
-                            Create Offer
+                          <Link to="/test" className={styles.btn}>
+                            Discover
                           </Link>
                         </button>
                       </div>
