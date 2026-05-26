@@ -17,7 +17,7 @@ const EditUserProfile = () => {
   const [checked, setCheckBoxChecked] = useState("other");
   const [info, setInfo] = useState({
     id: location.state.id,
-    fullName: location.state.fullName,
+    displayName: location.state.fullName,
     gender: "OTHER",
     password: "",
     repeatpassword: "",
@@ -28,10 +28,10 @@ const EditUserProfile = () => {
   const validate = () => {
     const errors = {};
 
-    if (!info.fullName) {
-      errors.fullName = "Required";
-    } else if (info.fullName.length < 2 || info.fullName.length > 20) {
-      errors.fullName = "2 and 20 char";
+    if (!info.displayName) {
+      errors.displayName = "Required";
+    } else if (info.displayName.length < 2 || info.displayName.length > 20) {
+      errors.displayName = "2 and 20 char";
     }
 
     if (!info.password) {
@@ -76,11 +76,11 @@ const EditUserProfile = () => {
               defaultValue={location.state.fullName}
               type="text"
               name="name"
-              onChange={(e) => setInfo({ ...info, fullName: e.target.value })}
+              onChange={(e) => setInfo({ ...info, displayName: e.target.value })}
             />
             <label htmlFor="name" className={styles.label_name}>
               <span className={styles.content_name}>Full Name</span>
-              {errors.fullName && (
+              {errors.displayName && (
                 <small className={styles.errors}>Invalid Full Name</small>
               )}
             </label>

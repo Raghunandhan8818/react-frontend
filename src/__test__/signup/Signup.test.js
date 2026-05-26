@@ -109,8 +109,8 @@ it("should show error message on invalid input", () => {
 it("should sign up user successfully", async () => {
   const info = {
     username: "user",
-    fullName: "Chris Brown",
-    gender: "MALE",
+    displayName: "Chris Brown",
+    gender: "male",
     email: "chris@gmail.com",
     password: "123",
     repeatpassword: "123",
