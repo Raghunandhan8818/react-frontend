@@ -63,7 +63,7 @@ const Login = () => {
           showSuccessMessage: false,
         }));
       } else {
-        let jwtToken = res.data.jwtToken;
+        let jwtToken = res.data.accessToken;
         const token = `Bearer ${jwtToken}`;
         AuthenticationService.setUpToken(token);
         const response = await LoginService(credentials.username, jwtToken);
@@ -78,12 +78,12 @@ const Login = () => {
             ...prevState,
             showSuccessMessage: false,
           }));
-        } else if (response.data === "USER") {
+        } else if (response.data.role === "USER") {
           AuthenticationService.registerSuccessfulLoginUser(
             credentials.username
           );
           navigate("/user-home");
-        } else if (response.data === "BUSINESS_USER") {
+        } else if (response.data.role === "BUSINESS_USER") {
           AuthenticationService.registerSuccessfulLoginBusiness(
             credentials.username
           );
