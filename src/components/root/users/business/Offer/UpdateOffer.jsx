@@ -26,7 +26,7 @@ const UpdateOffer = () => {
     slogan: location.state.slogan,
     intro: location.state.intro,
     description: location.state.description,
-    price: location.state.price,
+    price: location.state.price ? location.state.price * 100 : location.state.price,
     creator: username,
     contactInfo: location.state.contactInfo,
   });
