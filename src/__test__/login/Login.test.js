@@ -87,5 +87,5 @@ it("should assign correct user role successfully", async () => {
   expect(mockAxios.post).toHaveBeenCalledWith("/login", null, {
     params: { username: "user" },
   });
-  expect(result).toEqual("USER");
+  expect(result).toEqual({ role: "USER" });
 });
