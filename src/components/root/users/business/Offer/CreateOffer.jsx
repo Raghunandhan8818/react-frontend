@@ -25,7 +25,7 @@ const CreateOffer = () => {
     intro: "",
     description: "",
     price: "",
-    creator: username,
+    businessOwner: username,
     location: "",
     profileImgUrl: "",
     galleryImgUrl1: "",
