@@ -73,7 +73,7 @@ const HobbiePages = () => {
         slogan: hobby.slogan,
         intro: hobby.intro,
         description: hobby.description,
-        price: hobby.price,
+        price: hobby.price / 100,
         contactInfo: hobby.contactInfo,
         profileImgUrl: hobby.profileImgUrl,
         galleryImgUrl1: hobby.galleryImgUrl1,
