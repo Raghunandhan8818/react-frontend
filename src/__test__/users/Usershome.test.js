@@ -42,7 +42,7 @@ it("should render multiple hobbies", async () => {
       intro: null,
       location: { id: 1, name: "ZURICH" },
       name: "Climbing",
-      price: 73,
+      price: 7300,
       profileImgUrl:
         "https://res.cloudinary.com/dv6ktrxwv/image/upload/v1640706607/i5gfpc0gesnyp4whkvul.jpg",
       profileImg_id: null,
@@ -64,7 +64,7 @@ it("should render multiple hobbies", async () => {
       intro: null,
       location: { id: 1, name: "ZURICH" },
       name: "Climbing",
-      price: 73,
+      price: 7300,
       profileImgUrl:
         "https://res.cloudinary.com/dv6ktrxwv/image/upload/v1640706607/i5gfpc0gesnyp4whkvul.jpg",
       profileImg_id: null,
@@ -97,7 +97,7 @@ it("should render multiple hobbies", async () => {
       intro: null,
       location: { id: 1, name: "ZURICH" },
       name: "Climbing",
-      price: 73,
+      price: 7300,
       profileImgUrl:
         "https://res.cloudinary.com/dv6ktrxwv/image/upload/v1640706607/i5gfpc0gesnyp4whkvul.jpg",
       profileImg_id: null,
@@ -119,7 +119,7 @@ it("should render multiple hobbies", async () => {
       intro: null,
       location: { id: 1, name: "ZURICH" },
       name: "Climbing",
-      price: 73,
+      price: 7300,
       profileImgUrl:
         "https://res.cloudinary.com/dv6ktrxwv/image/upload/v1640706607/i5gfpc0gesnyp4whkvul.jpg",
       profileImg_id: null,

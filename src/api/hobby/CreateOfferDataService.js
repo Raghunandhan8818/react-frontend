@@ -2,7 +2,10 @@ import axios from "../customAxiosConfig/CustomAxiosConfig";
 
 const CreateOfferDataService = (info) => {
   try {
-    return axios.post(`/hobbies`, info);
+    const adjustedInfo = info && info.price !== undefined
+      ? { ...info, price: info.price / 100 }
+      : info;
+    return axios.post(`/hobbies`, adjustedInfo);
   } catch (err) {
     let error = "";
     if (err.response) {
