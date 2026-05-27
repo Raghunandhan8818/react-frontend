@@ -2,7 +2,8 @@ import axios from "../customAxiosConfig/CustomAxiosConfig";
 
 const UpdateOfferDataService = async (hobby) => {
   try {
-    return await axios.put(`/hobbies`, hobby);
+    const adjustedHobby = hobby.price !== undefined ? { ...hobby, price: hobby.price / 100 } : hobby;
+    return await axios.put(`/hobbies`, adjustedHobby);
   } catch (err) {
     let error = "";
     if (err.response) {

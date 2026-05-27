@@ -246,7 +246,7 @@ const CreateOffer = () => {
             label="Price per entry"
             name="price"
             error={errors.price}
-            onChange={(e) => setInfo({ ...info, price: e.target.value })}
+            onChange={(e) => setInfo({ ...info, price: e.target.value / 100 })}
           />
 
           <div className={styles.form_field_2}>
