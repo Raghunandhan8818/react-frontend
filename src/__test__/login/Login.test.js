@@ -79,7 +79,7 @@ it("should authenticate user creadentials successfully", async () => {
 
 it("should assign correct user role successfully", async () => {
   const username = "user";
-  mockAxios.post.mockResolvedValueOnce("USER");
+  mockAxios.post.mockResolvedValueOnce({ role: "USER" });
 
   const result = await LoginService(username);
 
@@ -87,5 +87,5 @@ it("should assign correct user role successfully", async () => {
   expect(mockAxios.post).toHaveBeenCalledWith("/login", null, {
     params: { username: "user" },
   });
-  expect(result).toEqual("USER");
+  expect(result).toEqual({ role: "USER" });
 });
