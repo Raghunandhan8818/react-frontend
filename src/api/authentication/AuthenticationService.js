@@ -44,8 +44,8 @@ class AuthenticationService {
     }
   }
 
-  setUpToken(jwtToken) {
-    localStorage.setItem("token", jwtToken);
+  setUpToken(accessToken) {
+    localStorage.setItem("token", accessToken);
   }
 }
 

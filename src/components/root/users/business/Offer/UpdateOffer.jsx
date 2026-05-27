@@ -27,7 +27,7 @@ const UpdateOffer = () => {
     intro: location.state.intro,
     description: location.state.description,
     price: location.state.price,
-    creator: username,
+    businessOwner: username,
     contactInfo: location.state.contactInfo,
   });
 
@@ -238,13 +238,13 @@ const UpdateOffer = () => {
           />
 
           <OfferInputField
-            defaultValue={location.state.price}
+            defaultValue={(location.state.price / 100).toFixed(2)}
             type="number"
             placeholder=""
             label="Price per entry"
             name="price"
             error={errors.price}
-            onChange={(e) => setInfo({ ...info, price: e.target.value })}
+            onChange={(e) => setInfo({ ...info, price: parseFloat(e.target.value) * 100 })}
           />
 
           <div className={styles.form_field_2}>
