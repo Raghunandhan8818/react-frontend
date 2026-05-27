@@ -113,7 +113,7 @@ const HobbiePages = () => {
     if (isBusinessLoggedIn || isUserLoggedIn) {
       HobbyDetailsDataService(id).then((response) => {
         if (!unmounted) {
-          setHobby(response.data);
+          setHobby({...response.data, price: response.data.price != null ? String(response.data.price / 100) : ""});
           console.log(response.data);
           setHobbieDiv({ showDiv: false });
         }

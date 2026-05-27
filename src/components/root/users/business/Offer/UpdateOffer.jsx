@@ -27,7 +27,7 @@ const UpdateOffer = () => {
     intro: location.state.intro,
     description: location.state.description,
     price: location.state.price,
-    creator: username,
+    businessOwner: username,
     contactInfo: location.state.contactInfo,
   });
 
@@ -238,7 +238,7 @@ const UpdateOffer = () => {
           />
 
           <OfferInputField
-            defaultValue={location.state.price}
+            defaultValue={location.state.price ? String(location.state.price / 100) : ''}
             type="number"
             placeholder=""
             label="Price per entry"

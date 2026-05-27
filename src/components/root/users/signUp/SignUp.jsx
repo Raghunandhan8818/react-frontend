@@ -15,8 +15,8 @@ const SignUp = () => {
   const [error, setError] = useState(false);
   const [info, setInfo] = useState({
     username: "",
-    fullName: "",
-    gender: "OTHER",
+    displayName: "",
+    gender: "other",
     email: "",
     password: "",
     repeatpassword: "",
@@ -33,10 +33,10 @@ const SignUp = () => {
       errors.username = "Minimum 5 char";
     }
 
-    if (!info.fullName) {
-      errors.fullName = "Required";
-    } else if (info.fullName.length < 2 || info.fullName.length > 20) {
-      errors.fullName = "2 to 20 char";
+    if (!info.displayName) {
+      errors.displayName = "Required";
+    } else if (info.displayName.length < 2 || info.displayName.length > 20) {
+      errors.displayName = "2 to 20 char";
     }
 
     if (!/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(info.email)) {
@@ -110,12 +110,12 @@ const SignUp = () => {
               id="fullName"
               type="text"
               name="fullName"
-              onChange={(e) => setInfo({ ...info, fullName: e.target.value })}
+              onChange={(e) => setInfo({ ...info, displayName: e.target.value })}
             />
             <label htmlFor="fullName" className={styles.label_name}>
               <span className={styles.content_name}>Full Name</span>
-              {errors.fullName && (
-                <small className={styles.errors}>{errors.fullName}</small>
+              {errors.displayName && (
+                <small className={styles.errors}>{errors.displayName}</small>
               )}
             </label>
           </section>
@@ -129,7 +129,7 @@ const SignUp = () => {
           <section className={styles.checkbox_choice_section}>
             <input
               onClick={() => setCheckBoxChecked("male")}
-              onChange={(e) => setInfo({ ...info, gender: "MALE" })}
+              onChange={(e) => setInfo({ ...info, gender: "male" })}
               checked={checked === "male"}
               type="checkbox"
               id="checkbox1"
@@ -139,7 +139,7 @@ const SignUp = () => {
             </label>
             <input
               onClick={() => setCheckBoxChecked("female")}
-              onChange={(e) => setInfo({ ...info, gender: "FEMALE" })}
+              onChange={(e) => setInfo({ ...info, gender: "female" })}
               checked={checked === "female"}
               type="checkbox"
               id="checkbox2"
@@ -149,7 +149,7 @@ const SignUp = () => {
             </label>
             <input
               onClick={() => setCheckBoxChecked("other")}
-              onChange={(e) => setInfo({ ...info, gender: "OTHER" })}
+              onChange={(e) => setInfo({ ...info, gender: "other" })}
               checked={checked === "other"}
               type="checkbox"
               id="checkbox3"
