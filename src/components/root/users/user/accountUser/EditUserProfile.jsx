@@ -14,10 +14,10 @@ const EditUserProfile = () => {
   const [loading, setLoading] = useState(false);
   const location = useLocation();
 
-  const [checked, setCheckBoxChecked] = useState("other");
+  const [checked, setCheckBoxChecked] = useState("male");
   const [info, setInfo] = useState({
     id: location.state.id,
-    fullName: location.state.fullName,
+    displayName: location.state.fullName,
     gender: "OTHER",
     password: "",
     repeatpassword: "",
@@ -28,10 +28,10 @@ const EditUserProfile = () => {
   const validate = () => {
     const errors = {};
 
-    if (!info.fullName) {
-      errors.fullName = "Required";
-    } else if (info.fullName.length < 2 || info.fullName.length > 20) {
-      errors.fullName = "2 and 20 char";
+    if (!info.displayName) {
+      errors.displayName = "Required";
+    } else if (info.displayName.length < 2 || info.displayName.length > 20) {
+      errors.displayName = "2 and 20 char";
     }
 
     if (!info.password) {
@@ -73,14 +73,14 @@ const EditUserProfile = () => {
         <form id="userInfo" onSubmit={submitHandler}>
           <section className={styles.form_field}>
             <input
-              defaultValue={location.state.fullName}
+              defaultValue={location.state.displayName}
               type="text"
               name="name"
-              onChange={(e) => setInfo({ ...info, fullName: e.target.value })}
+              onChange={(e) => setInfo({ ...info, displayName: e.target.value })}
             />
             <label htmlFor="name" className={styles.label_name}>
               <span className={styles.content_name}>Full Name</span>
-              {errors.fullName && (
+              {errors.displayName && (
                 <small className={styles.errors}>Invalid Full Name</small>
               )}
             </label>
@@ -114,9 +114,9 @@ const EditUserProfile = () => {
                 Female
               </label>
               <input
-                onClick={() => setCheckBoxChecked("other")}
-                onChange={(e) => setInfo({ ...info, gender: "OTHER" })}
-                checked={checked === "other"}
+                onClick={() => setCheckBoxChecked("female")}
+                onChange={(e) => setInfo({ ...info, gender: "FEMALE" })}
+                checked={checked === "female"}
                 type="checkbox"
                 id="checkbox3"
               />

@@ -26,9 +26,8 @@ const UpdateOffer = () => {
     slogan: location.state.slogan,
     intro: location.state.intro,
     description: location.state.description,
-    price: location.state.price,
+    price: (location.state.priceInPaise / 100).toFixed(2),
     creator: username,
-    contactInfo: location.state.contactInfo,
   });
 
   const [errors, setErrors] = useState({});
@@ -211,7 +210,7 @@ const UpdateOffer = () => {
               <option value="">Select category</option>
               <option value="ACTIVE">Active</option>
               <option value="SOCIAL">Social</option>
-              <option value="FUN">Fun</option>
+              <option value="ENTERTAINMENT">Fun</option>
               <option value="RELAX">Relax</option>
               <option value="INTELLECTUAL">Intellectual</option>
               <option value="CREATIVE">Creative</option>
@@ -238,7 +237,7 @@ const UpdateOffer = () => {
           />
 
           <OfferInputField
-            defaultValue={location.state.price}
+            defaultValue={(location.state.priceInPaise / 100).toFixed(2)}
             type="number"
             placeholder=""
             label="Price per entry"
@@ -337,13 +336,7 @@ const UpdateOffer = () => {
               )}
             </div>
           </div>
-          <OfferTextaria
-            defaultValue={location.state.contactInfo}
-            label="Contact info"
-            name="contact"
-            error={errors.contact}
-            onChange={(e) => setInfo({ ...info, contactInfo: e.target.value })}
-          />
+
 
           {loading && <LoadingDots />}
 

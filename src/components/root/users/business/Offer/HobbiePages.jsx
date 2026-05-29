@@ -29,12 +29,11 @@ const HobbiePages = () => {
     slogan: "",
     intro: "",
     description: "",
-    price: "",
+    priceInPaise: "",
     profileImgUrl: "",
     galleryImgUrl1: "",
     galleryImgUrl2: "",
     galleryImgUrl3: "",
-    contactInfo: "",
   });
 
   const [hobbieDiv, setHobbieDiv] = useState({ showDiv: false });
@@ -73,8 +72,7 @@ const HobbiePages = () => {
         slogan: hobby.slogan,
         intro: hobby.intro,
         description: hobby.description,
-        price: hobby.price,
-        contactInfo: hobby.contactInfo,
+        priceInPaise: hobby.priceInPaise,
         profileImgUrl: hobby.profileImgUrl,
         galleryImgUrl1: hobby.galleryImgUrl1,
         galleryImgUrl2: hobby.galleryImgUrl2,
@@ -305,7 +303,7 @@ const HobbiePages = () => {
                   </section>
                 )}
 
-                {currentPage === "contact" && <p> {hobby.contactInfo} </p>}
+                {currentPage === "contact" && <p></p>}
 
                 {currentPage !== "gallery" && (
                   <article className={styles.buttons}>
