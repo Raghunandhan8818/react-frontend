@@ -28,7 +28,6 @@ const UpdateOffer = () => {
     description: location.state.description,
     price: location.state.price,
     creator: username,
-    contactInfo: location.state.contactInfo,
   });
 
   const [errors, setErrors] = useState({});
@@ -86,12 +85,6 @@ const UpdateOffer = () => {
       errors.galleryImgUrl3 = "You must upload 3 high quality photos";
     }
 
-    if (!info.contactInfo) {
-      errors.contactInfo = "Contact info is required";
-    }
-    // else if (info.contactInfo.length < 20 || info.contactInfo.length > 200) {
-    //     errors.contactInfo = "Text has to be between 20 and 200 characters long"
-    // }
     return errors;
   };
 
@@ -337,14 +330,6 @@ const UpdateOffer = () => {
               )}
             </div>
           </div>
-          <OfferTextaria
-            defaultValue={location.state.contactInfo}
-            label="Contact info"
-            name="contact"
-            error={errors.contact}
-            onChange={(e) => setInfo({ ...info, contactInfo: e.target.value })}
-          />
-
           {loading && <LoadingDots />}
 
           {!loading && (

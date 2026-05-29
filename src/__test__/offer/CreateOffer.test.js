@@ -25,7 +25,6 @@ it("input should be initially empty", () => {
   const intro = screen.getByLabelText("Intro");
   const description = screen.getByLabelText("Description");
   const price = screen.getByLabelText("Price per entry");
-  const contanct = screen.getByLabelText("Contact info");
 
   expect(name.value).toBe("");
   expect(slogan.value).toBe("");
@@ -34,7 +33,6 @@ it("input should be initially empty", () => {
   expect(description.value).toBe("");
 
   expect(price.value).toBe("");
-  expect(contanct.value).toBe("");
 });
 
 it("change value of input element works correctly", () => {
@@ -43,7 +41,6 @@ it("change value of input element works correctly", () => {
   const intro = screen.getByLabelText("Intro");
   const description = screen.getByLabelText("Description");
   const price = screen.getByLabelText("Price per entry");
-  const contanct = screen.getByLabelText("Contact info");
 
   userEvent.type(name, "hobby");
   expect(name.value).toBe("hobby");
@@ -59,9 +56,6 @@ it("change value of input element works correctly", () => {
 
   userEvent.type(price, "176.4");
   expect(price.value).toBe("176.4");
-
-  userEvent.type(contanct, "v");
-  expect(contanct.value).toBe("v");
 });
 
 it("should show error message on invalid input", () => {
@@ -70,14 +64,12 @@ it("should show error message on invalid input", () => {
   const intro = screen.getByLabelText("Intro");
   const description = screen.getByLabelText("Description");
   const price = screen.getByLabelText("Price per entry");
-  const contanct = screen.getByLabelText("Contact info");
 
   userEvent.type(name, "pa");
   userEvent.type(slogan, "p");
   userEvent.type(intro, "");
   userEvent.type(description, "");
   userEvent.type(price, "");
-  userEvent.type(contanct, "");
 
   const submitBtnElement = screen.getByRole("button", { name: /Submit/i });
 
@@ -91,20 +83,17 @@ it("should show error message on invalid input", () => {
   const errorIntro = screen.getByText(/Intro is required/i);
   const errorDescription = screen.getByText(/Description is required/i);
   const errorPrice = screen.getByText(/Price is required/i);
-  const errorContact = screen.getByText(/Contact info is required/i);
 
   expect(errorName).toBeInTheDocument();
   expect(errorSlogan).toBeInTheDocument();
   expect(errorIntro).toBeInTheDocument();
   expect(errorDescription).toBeInTheDocument();
   expect(errorPrice).toBeInTheDocument();
-  expect(errorContact).toBeInTheDocument();
 });
 
 it("should create offer successfully", async () => {
   const info = {
     category: { id: "1", name: "ACTIVE" },
-    contactInfo: null,
     creator: "business",
     description:
       "Rock climbing is a sport in which participants climb up, down or across natural rock formations or artificial rock walls. The goal is to reach the summit of a formation or the endpoint of a usually pre-defined route without falling. Rock climbing is a physically and mentally demanding sport, one that often tests a climber's strength, endurance, agility and balance along with mental control. Knowledge of proper climbing techniques and the use of specialized climbing equipment is crucial for the safe completion of routes.\n\nBecause of the wide range and variety of rock formations around the world, rock climbing has been separated into several different styles and sub-disciplines, such as scrambling, another activity involving the scaling of hills and similar formations, differentiated by rock climbing's sustained use of hands to support the climber's weight as well as to provide balance.",
@@ -133,7 +122,6 @@ it("should create offer successfully", async () => {
   expect(mockAxios.post).toHaveBeenCalledWith(`/hobbies`, info);
   expect(result).toEqual({
     category: { id: "1", name: "ACTIVE" },
-    contactInfo: null,
     creator: "business",
     description:
       "Rock climbing is a sport in which participants climb up, down or across natural rock formations or artificial rock walls. The goal is to reach the summit of a formation or the endpoint of a usually pre-defined route without falling. Rock climbing is a physically and mentally demanding sport, one that often tests a climber's strength, endurance, agility and balance along with mental control. Knowledge of proper climbing techniques and the use of specialized climbing equipment is crucial for the safe completion of routes.\n\nBecause of the wide range and variety of rock formations around the world, rock climbing has been separated into several different styles and sub-disciplines, such as scrambling, another activity involving the scaling of hills and similar formations, differentiated by rock climbing's sustained use of hands to support the climber's weight as well as to provide balance.",
