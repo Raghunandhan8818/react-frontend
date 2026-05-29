@@ -34,7 +34,6 @@ const HobbiePages = () => {
     galleryImgUrl1: "",
     galleryImgUrl2: "",
     galleryImgUrl3: "",
-    contactInfo: "",
   });
 
   const [hobbieDiv, setHobbieDiv] = useState({ showDiv: false });
@@ -74,7 +73,6 @@ const HobbiePages = () => {
         intro: hobby.intro,
         description: hobby.description,
         price: hobby.price,
-        contactInfo: hobby.contactInfo,
         profileImgUrl: hobby.profileImgUrl,
         galleryImgUrl1: hobby.galleryImgUrl1,
         galleryImgUrl2: hobby.galleryImgUrl2,
@@ -305,7 +303,7 @@ const HobbiePages = () => {
                   </section>
                 )}
 
-                {currentPage === "contact" && <p> {hobby.contactInfo} </p>}
+                {currentPage === "contact" && <p> Contact information is not available. </p>}
 
                 {currentPage !== "gallery" && (
                   <article className={styles.buttons}>

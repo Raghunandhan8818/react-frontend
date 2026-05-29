@@ -31,7 +31,6 @@ const CreateOffer = () => {
     galleryImgUrl1: "",
     galleryImgUrl2: "",
     galleryImgUrl3: "",
-    contactInfo: "",
   });
 
   const [errors, setErrors] = useState({});
@@ -87,11 +86,6 @@ const CreateOffer = () => {
       errors.galleryImgUrl3 = "You must upload 3 high quality photos";
     }
 
-    if (!info.contactInfo) {
-      errors.contactInfo = "Contact info is required";
-    } else if (info.contactInfo.length < 20 || info.contactInfo.length > 900) {
-      errors.contactInfo = "Text has to be between 20 and 900 characters long";
-    }
     return errors;
   };
 
@@ -340,13 +334,6 @@ const CreateOffer = () => {
               )}
             </div>
           </div>
-
-          <OfferTextaria
-            label="Contact info"
-            name="contact"
-            error={errors.contactInfo}
-            onChange={(e) => setInfo({ ...info, contactInfo: e.target.value })}
-          />
 
           {loading && <LoadingDots />}
 
