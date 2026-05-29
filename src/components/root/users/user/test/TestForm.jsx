@@ -20,7 +20,7 @@ const TestForm = () => {
       questionText: "What is missing in your life?",
       value: "categoryOne",
       answerOptions: [
-        { answerText: "Excitement", category: "FUN" },
+        { answerText: "Excitement", category: "ENTERTAINMENT" },
         { answerText: "Mental stimulation", category: "INTELLECTUAL" },
         { answerText: "Pushing my boundaries", category: "ACTIVE" },
         { answerText: "Creativity", category: "CREATIVE" },

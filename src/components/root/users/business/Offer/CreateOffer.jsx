@@ -24,7 +24,7 @@ const CreateOffer = () => {
     category: "",
     intro: "",
     description: "",
-    price: "",
+    priceInPaise: "",
     creator: username,
     location: "",
     profileImgUrl: "",
@@ -70,8 +70,8 @@ const CreateOffer = () => {
       errors.description = "Text has to be maximum 900 characters long";
     }
 
-    if (!info.price) {
-      errors.price = "Price is required";
+    if (!info.priceInPaise) {
+      errors.priceInPaise = "Price is required";
     }
 
     if (!info.location) {
@@ -210,7 +210,7 @@ const CreateOffer = () => {
               <option value="">Select category</option>
               <option value="ACTIVE">Active</option>
               <option value="SOCIAL">Social</option>
-              <option value="FUN">Fun</option>
+              <option value="ENTERTAINMENT">Fun</option>
               <option value="RELAX">Relax</option>
               <option value="INTELLECTUAL">Intellectual</option>
               <option value="CREATIVE">Creative</option>
@@ -244,9 +244,9 @@ const CreateOffer = () => {
             type="number"
             placeholder=""
             label="Price per entry"
-            name="price"
-            error={errors.price}
-            onChange={(e) => setInfo({ ...info, price: e.target.value })}
+            name="priceInPaise"
+            error={errors.priceInPaise}
+            onChange={(e) => setInfo({ ...info, priceInPaise: Math.round(parseFloat(e.target.value) * 100) })}
           />
 
           <div className={styles.form_field_2}>
